@@ -8,6 +8,7 @@ const BOOKS = [
   { title: 'Diary of a Wimpy Kid', author: 'Jeff Kinney', cover: '/books/diary-of-a-wimpy-kid.jpg', color: '#A32526' },
   { title: 'Hatchet', author: 'Gary Paulsen', cover: '/books/hatchet.jpg', color: '#81914D' },
   { title: 'Holes', author: 'Louis Sachar', cover: '/books/holes.jpg', color: '#051A8F' },
+  { title: 'A MiG-15 to Freedom', author: 'No Kum-sok', cover: '/books/a-mig-15-to-freedom.jpg', color: '#5BD6A1' },
 ];
 
 // Pixel wood: the shelf's top surface, its front edge highlight, front face, underside and brackets.
