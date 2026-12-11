@@ -2090,7 +2090,7 @@ export default function Portfolio() {
                     fontFamily: "'Press Start 2P', cursive",
                     boxShadow: '4px 4px 0px #005C95'
                   }}>
-                    Aug 2026 - Present
+                    Aug 2026 - Dec 2026
                   </div>
                 )}
                 {/* Timeline dot */}
@@ -2146,7 +2146,7 @@ export default function Portfolio() {
                       right: '16px'
                     }}>
                       <h4 style={{ fontSize: windowWidth > 768 ? '24px' : '20px', fontWeight: '700', color: '#1e293b', margin: 0, textShadow: '0 1px 2px rgba(255,255,255,0.5)' }}>
-                        Software Engineer Intern
+                        Data Analytics Intern
                       </h4>
                     </div>
                   </div>
@@ -2172,7 +2172,7 @@ export default function Portfolio() {
                         <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        Aug 2026 - Present
+                        Aug 2026 - Dec 2026
                       </span>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2190,7 +2190,7 @@ export default function Portfolio() {
                       lineHeight: '1.7',
                       marginBottom: '16px'
                     }}>
-                      Software engineering intern at AdventHealth, one of the largest nonprofit health systems in the United States, working with internal healthcare data in Snowflake.
+                      Data analytics intern at AdventHealth, one of the largest nonprofit health systems in the United States, working with internal healthcare data in Snowflake.
                     </p>
 
                     {/* Show More Details Button */}
@@ -2258,7 +2258,9 @@ export default function Portfolio() {
                           Key Responsibilities
                         </h5>
                         <ul style={{ color: '#cbd5e1', fontSize: '14px', lineHeight: '1.8', paddingLeft: '20px', marginBottom: '0' }}>
-                          <li>Work with internal healthcare data in Snowflake to support engineering projects</li>
+                          <li>Validated Press Ganey patient experience data in Snowflake and Power BI before production release</li>
+                          <li>Queried Snowflake and supported Power BI dashboard development for the enterprise analytics team</li>
+                          <li>Helped deploy a dashboard web app to AdventHealth's Azure environment with Docker, Kubernetes, and CI/CD</li>
                         </ul>
 
                         {/* Links */}
@@ -2315,7 +2317,7 @@ export default function Portfolio() {
                     fontFamily: "'Press Start 2P', cursive",
                     boxShadow: '4px 4px 0px #8A6230'
                   }}>
-                    May 2026 - Present
+                    May 2026 - Sep 2026
                   </div>
                 )}
                 {/* Timeline dot */}
@@ -2399,7 +2401,7 @@ export default function Portfolio() {
                         <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        May 2026 - Present
+                        May 2026 - Sep 2026
                       </span>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2417,7 +2419,7 @@ export default function Portfolio() {
                       lineHeight: '1.7',
                       marginBottom: '16px'
                     }}>
-                      Building the frontend of Statura, an AI-native legislative intelligence platform that shows Florida businesses exactly how every bill, ordinance, and appropriation affects them — across federal, state, county, and municipal government.
+                      Built the frontend of Statura, an AI-native legislative intelligence platform that shows Florida businesses exactly how every bill, ordinance, and appropriation affects them — across federal, state, county, and municipal government.
                     </p>
 
                     {/* Show More Details Button */}
@@ -2485,10 +2487,10 @@ export default function Portfolio() {
                           Key Responsibilities
                         </h5>
                         <ul style={{ color: '#cbd5e1', fontSize: '14px', lineHeight: '1.8', paddingLeft: '20px', marginBottom: '0' }}>
-                          <li>Build core product surfaces: the intelligence dashboard and county, state, and federal legislative pages</li>
-                          <li>Develop the legislative news experience and relevance filtering so each workspace sees the bills that matter to it</li>
-                          <li>Ship responsive UI and performance improvements across the marketing site and app</li>
-                          <li>Work across a Next.js + Supabase monorepo with AI-powered bill analysis pipelines</li>
+                          <li>Built core product surfaces: the intelligence dashboard and county, state, and federal legislative pages</li>
+                          <li>Developed the legislative news experience and relevance filtering so each workspace sees the bills that matter to it</li>
+                          <li>Shipped responsive UI and performance improvements across the marketing site and app</li>
+                          <li>Worked across a Next.js + Supabase monorepo with AI-powered bill analysis pipelines</li>
                         </ul>
 
                         {/* Links */}
@@ -4408,7 +4410,7 @@ export default function Portfolio() {
                   lineHeight: '1.5',
                   marginBottom: '12px'
                 }}>
-                  Tells Florida businesses which new bills and local rules affect them. I build the frontend.
+                  Tells Florida businesses which new bills and local rules affect them. I built the frontend.
                 </p>
                 {/* Tech pills */}
                 <div style={{
