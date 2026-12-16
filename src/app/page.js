@@ -1771,9 +1771,7 @@ export default function Portfolio() {
         <div className="grid-responsive" style={{
           display: 'grid',
           gridTemplateColumns: 'minmax(0, 1fr)',
-          gap: windowWidth > 768 ? '48px' : '32px',
-          maxWidth: '900px',
-          margin: '0 auto'
+          gap: windowWidth > 768 ? '48px' : '32px'
         }}>
           {/* Work Experience */}
           <div>

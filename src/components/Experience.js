@@ -4,9 +4,9 @@ import { useId, useState } from 'react';
 import { LINK_ARROW, Sprite, pixelSprite } from './StatsCard';
 import styles from './Experience.module.css';
 
-// Newest first. A job has an org line; a hackathon win has a gold award line. Every card has a big
-// picture as tall as its text: a photo fills it, a logo sits centered on `background`. Logos (and
-// the Lacoste crocodile) have empty alt text because the name is printed beside them.
+// Newest first. A job has an org line; a hackathon win has a gold award line. Every entry has a big
+// 4:3 picture: a photo fills it, a logo sits centered on `background`. Logos (and the Lacoste
+// crocodile) have empty alt text because the name is printed beside them.
 const EXPERIENCE = [
   {
     title: 'Data Analytics Intern',
@@ -149,15 +149,17 @@ function Picture({ picture }) {
   );
 }
 
-function ExperienceCard({ item }) {
+// One entry: its text on one side of the rail and its picture on the other. `flip` swaps the
+// sides, so the entries alternate down the page; the text always comes first in the page order.
+function ExperienceEntry({ item, flip }) {
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   const { photo } = item;
 
   return (
     <li className={styles.item}>
-      <article className={styles.card}>
-        <div className={styles.main}>
+      <article className={`${styles.entry} ${flip ? styles.flip : ''}`}>
+        <div className={styles.text}>
           <div className={styles.heading}>
             <h4 className={`title-box ${styles.title}`}>{item.title}</h4>
             {item.org && <p className={styles.org}>{item.org}</p>}
@@ -167,8 +169,6 @@ function ExperienceCard({ item }) {
               <span>{item.dates}</span>
             </p>
           </div>
-
-          <Picture picture={item.picture} />
 
           <p className={styles.summary}>{item.summary}</p>
 
@@ -197,34 +197,36 @@ function ExperienceCard({ item }) {
               </a>
             ))}
           </div>
+
+          <div id={detailsId} className={styles.details} hidden={!open}>
+            <ul className="tag-list" aria-label="Skills">
+              {item.skills.map((skill) => (
+                <li key={skill} className="tag">{skill}</li>
+              ))}
+            </ul>
+            <ul className={styles.bullets}>
+              {item.bullets.map((bullet) => (
+                <li key={bullet} className={styles.bullet}>{bullet}</li>
+              ))}
+            </ul>
+            {photo && (
+              <figure className={styles.figure}>
+                <img
+                  className={styles.figurePhoto}
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {photo.caption && <figcaption className={styles.caption}>{photo.caption}</figcaption>}
+              </figure>
+            )}
+          </div>
         </div>
 
-        <div id={detailsId} className={styles.details} hidden={!open}>
-          <ul className="tag-list" aria-label="Skills">
-            {item.skills.map((skill) => (
-              <li key={skill} className="tag">{skill}</li>
-            ))}
-          </ul>
-          <ul className={styles.bullets}>
-            {item.bullets.map((bullet) => (
-              <li key={bullet} className={styles.bullet}>{bullet}</li>
-            ))}
-          </ul>
-          {photo && (
-            <figure className={styles.figure}>
-              <img
-                className={styles.figurePhoto}
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="lazy"
-                decoding="async"
-              />
-              {photo.caption && <figcaption className={styles.caption}>{photo.caption}</figcaption>}
-            </figure>
-          )}
-        </div>
+        <Picture picture={item.picture} />
       </article>
     </li>
   );
@@ -233,8 +235,8 @@ function ExperienceCard({ item }) {
 export default function Experience() {
   return (
     <ol className={styles.timeline}>
-      {EXPERIENCE.map((item) => (
-        <ExperienceCard key={item.title} item={item} />
+      {EXPERIENCE.map((item, index) => (
+        <ExperienceEntry key={item.title} item={item} flip={index % 2 === 1} />
       ))}
     </ol>
   );
