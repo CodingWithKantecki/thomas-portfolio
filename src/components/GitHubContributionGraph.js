@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 const DAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
 const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -118,6 +118,14 @@ export default function GitHubContributionGraph({ username = 'CodingWithKantecki
     return output;
   }, [data]);
 
+  // On a phone the graph scrolls sideways; start it at the latest weeks, like GitHub does.
+  const scrollRef = useRef(null);
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
+    }
+  }, [weeks]);
+
   const monthMarkers = useMemo(() => {
     if (!weeks.length) {
       return [];
@@ -151,7 +159,7 @@ export default function GitHubContributionGraph({ username = 'CodingWithKantecki
 
   return (
     <div
-      className="hover-card"
+      className="hover-card github-card"
       style={{
         marginTop: '56px',
         marginLeft: 'auto',
@@ -185,13 +193,13 @@ export default function GitHubContributionGraph({ username = 'CodingWithKantecki
         </p>
       )}
 
-      <div style={{ overflowX: 'auto' }}>
+      <div ref={scrollRef} style={{ overflowX: 'auto' }}>
         <div style={{ minWidth: '940px', width: 'fit-content', margin: '0 auto' }}>
           <div style={{ display: 'flex', marginLeft: `${GRAPH_OFFSET_LEFT}px`, gap: `${CELL_GAP}px`, marginBottom: '10px', height: '20px' }}>
             {weeks.map((_, weekIndex) => {
               const marker = monthMarkers.find((item) => item.weekIndex === weekIndex);
               return (
-                <div key={`month-${weekIndex}`} style={{ width: `${CELL_SIZE}px`, position: 'relative' }}>
+                <div key={`month-${weekIndex}`} style={{ width: `${CELL_SIZE}px`, flexShrink: 0, position: 'relative' }}>
                   {marker ? (
                     <span
                       style={{
@@ -231,7 +239,7 @@ export default function GitHubContributionGraph({ username = 'CodingWithKantecki
               {weeks.map((week, weekIndex) => (
                 <div
                   key={`week-${weekIndex}`}
-                  style={{ display: 'grid', gridTemplateRows: `repeat(7, ${CELL_SIZE}px)`, gap: `${CELL_GAP}px` }}
+                  style={{ display: 'grid', flexShrink: 0, gridTemplateRows: `repeat(7, ${CELL_SIZE}px)`, gap: `${CELL_GAP}px` }}
                 >
                   {week.map((day) => {
                     const level = Math.max(0, Math.min(4, Number(day.level) || 0));
@@ -281,7 +289,7 @@ export default function GitHubContributionGraph({ username = 'CodingWithKantecki
         </a>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#8b949e', fontSize: '14px' }}>
-          <span>Less</span>
+          <span style={{ fontSize: '12px' }}>Less</span>
           {LEVEL_COLORS.map((color, index) => (
             <span
               key={`legend-${index}`}
@@ -294,7 +302,7 @@ export default function GitHubContributionGraph({ username = 'CodingWithKantecki
               }}
             />
           ))}
-          <span>More</span>
+          <span style={{ fontSize: '12px' }}>More</span>
         </div>
       </div>
     </div>
