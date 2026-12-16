@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import { preload } from "react-dom";
 import "./globals.css";
+import StyledJsxRegistry from "./registry";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -32,7 +33,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${inter.className} antialiased`}>
-        {children}
+        <StyledJsxRegistry>{children}</StyledJsxRegistry>
       </body>
     </html>
   );
