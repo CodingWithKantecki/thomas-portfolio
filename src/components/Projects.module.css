@@ -1,0 +1,156 @@
+/* Project cards. Each card is one link: its button's ::after covers the whole card, so the card's
+   hover lift means "this opens". 3 columns, 2 at 1024px and below, 1 at 640px and below. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: var(--border-card) solid var(--blue);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.1s step-end, box-shadow 0.1s step-end, border-color 0.1s step-end;
+}
+
+.card:has(:focus-visible) {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0 var(--blue-deep);
+  border-color: var(--cyan);
+}
+
+/* Hover only where there's a real hover, so a tapped card doesn't stay lifted on phones */
+@media (hover: hover) {
+  .card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0 var(--blue-deep);
+    border-color: var(--cyan);
+  }
+}
+
+/* One 16:9 frame for every card's picture */
+.media {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--box);
+  border-bottom: var(--border-box) solid var(--blue);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: auto;
+}
+
+.logo {
+  height: 84%;
+  width: auto;
+  image-rendering: auto;
+}
+
+/* The capybara is 67x67 pixel art drawn at exactly 3x, so every pixel is the same size */
+.pixelArt {
+  flex-shrink: 0;
+  width: 201px;
+  height: 201px;
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.title {
+  margin: 0;
+}
+
+.meta,
+.blurb {
+  font-family: 'Press Start 2P', cursive;
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+}
+
+.meta {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.won {
+  color: #FFC800;
+}
+
+.blurb {
+  color: #cbd5e1;
+  line-height: 2;
+}
+
+/* The tag list and the link button are the shared .tag-list and .pixel-button in globals.css */
+.tags {
+  margin-bottom: 8px;
+}
+
+.link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Hovering anywhere on the card lights its button, since the whole card opens the link */
+@media (hover: hover) {
+  .card:hover .link {
+    border-color: var(--cyan);
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    gap: 16px;
+  }
+
+  .body {
+    padding: 16px;
+  }
+
+  /* page.js forces every h3 to 20px on phones with !important */
+  .title {
+    font-size: var(--text-sm) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .card:has(:focus-visible) {
+    transform: none;
+  }
+}

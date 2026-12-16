@@ -1,0 +1,287 @@
+/* Experience timeline: one column of cards on a pixel rail, with a square node level with each
+   card's title. Each card puts its text beside a big framed 16:9 picture. The cards don't lift on
+   hover, since they aren't links; their buttons are. Skills, bullets and extra photos open under
+   Show more. */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-left: 48px;
+}
+
+/* The rail, in the line and shadow of the old center timeline */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 9px;
+  width: 6px;
+  background: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue-deep);
+}
+
+.item {
+  position: relative;
+}
+
+/* The node sits on the rail, level with the title's first line: card border 6 + padding 24 + the
+   title box's border 3 and padding 8 + half its 24px line, minus half the node */
+.item::before {
+  content: '';
+  position: absolute;
+  top: 41px;
+  left: -48px;
+  width: 24px;
+  height: 24px;
+  background: var(--blue);
+  border: 4px solid var(--bg);
+  box-shadow: 4px 4px 0 var(--blue-deep);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: var(--surface);
+  border: var(--border-card) solid var(--blue);
+  box-shadow: var(--shadow-card);
+}
+
+/* Text on the left, the picture on the right, the buttons under both. This needs the full 852px
+   card (a 996px-wide window); narrower cards use the layout further down. */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-areas:
+    'heading picture'
+    'summary picture'
+    'actions actions';
+  grid-template-rows: auto 1fr auto;
+  gap: 16px 24px;
+}
+
+.heading {
+  grid-area: heading;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.title {
+  margin-bottom: 4px;
+}
+
+/* The picture frame, in the title box's border and shadow. It runs the full height of the title and
+   summary, and never gets shorter than 16:9. */
+.picture {
+  grid-area: picture;
+  min-height: 225px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--box);
+  border: var(--border-box) solid var(--blue);
+  box-shadow: var(--shadow-box);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: auto;
+}
+
+.logo {
+  display: block;
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.org,
+.when,
+.summary,
+.bullet,
+.caption {
+  font-family: 'Press Start 2P', cursive;
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+}
+
+.org {
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.award {
+  color: #FFC800;
+}
+
+.when {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Place, then dates, each on its own line */
+.when span {
+  display: block;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.summary {
+  grid-area: summary;
+  color: #cbd5e1;
+  line-height: 2;
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: var(--border-box) solid var(--blue-deep);
+  animation: reveal 0.24s steps(4, jump-start);
+}
+
+/* `hidden` has to win over the display above */
+.details[hidden] {
+  display: none;
+}
+
+/* Opens top to bottom in four steps, like the pixel dividers */
+@keyframes reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 72ch;
+}
+
+/* Square pixel markers, centered on the first line */
+.bullet {
+  position: relative;
+  padding-left: 24px;
+  color: #cbd5e1;
+  line-height: 2;
+}
+
+.bullet::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--blue);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.figurePhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-box) solid var(--blue);
+  box-shadow: var(--shadow-box);
+  image-rendering: auto;
+}
+
+.caption {
+  color: var(--muted);
+  line-height: 2;
+}
+
+/* Narrower cards: the picture sits beside the title only and keeps 16:9, so a photo like the Knight
+   Hacks team isn't cropped to a square; the summary runs the full width under both */
+@media (max-width: 995px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'heading picture'
+      'summary summary'
+      'actions actions';
+    grid-template-rows: auto;
+  }
+
+  .picture {
+    align-self: start;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 16px;
+  }
+
+  .main {
+    column-gap: 16px;
+  }
+
+  /* border 6 + padding 16 + the title box's 3 + 8 + half its 18px line, minus half the node */
+  .item::before {
+    top: 30px;
+  }
+}
+
+/* Phones: no rail, so the cards get the full width, and the picture goes on top */
+@media (max-width: 640px) {
+  .timeline {
+    gap: 24px;
+    padding-left: 0;
+  }
+
+  .timeline::before,
+  .item::before {
+    display: none;
+  }
+
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'picture'
+      'heading'
+      'summary'
+      'actions';
+    grid-template-rows: auto;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details {
+    animation: none;
+  }
+}
